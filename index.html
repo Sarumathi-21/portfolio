@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name | Portfolio</title>
+<style>
+:root{--bg:#0b1020;--card:#151c33;--text:#e8ecf8;--muted:#9aa5c4;--a:#7c5cff;--b:#22d3ee}
+:root.light{--bg:#f5f7fc;--card:#fff;--text:#151a2d;--muted:#545e7c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 6%;backdrop-filter:blur(12px);border-bottom:1px solid #8883}
+nav ul{display:flex;gap:18px;list-style:none;align-items:center;font-size:.95rem}
+nav a:hover{color:var(--b)}
+#theme{background:none;border:1px solid #8886;color:var(--text);border-radius:20px;padding:4px 10px;cursor:pointer}
+section{max-width:1050px;margin:auto;padding:70px 24px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:40px;min-height:85vh}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.15}
+.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:1.3rem;min-height:2.2em;color:var(--b)}
+.muted{color:var(--muted)}
+.btn{display:inline-block;margin:18px 10px 0 0;padding:12px 24px;border-radius:30px;border:2px solid var(--a);font-weight:600;transition:transform .25s,box-shadow .25s}
+.btn.fill{background:linear-gradient(90deg,var(--a),#4f46e5);color:#fff;border-color:transparent}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 25px #7c5cff66}
+.photo{position:relative;flex-shrink:0;width:min(300px,75vw);aspect-ratio:1;border-radius:50%;padding:6px;overflow:hidden;animation:float 5s ease-in-out infinite}
+.photo::before{content:"";position:absolute;inset:-20%;background:conic-gradient(var(--a),var(--b),#f472b6,var(--a));animation:spin 6s linear infinite}
+.photo div{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--card);display:grid;place-items:center;font-size:1.1rem;color:var(--muted)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.photo:hover img{transform:scale(1.1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+h2{font-size:2rem;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:var(--card);padding:26px;border-radius:18px;border:1px solid #8883;transition:transform .2s,border-color .3s}
+.card:hover{border-color:var(--a)}
+.card h3{margin-bottom:8px}
+.skills{display:flex;flex-wrap:wrap;gap:12px}
+.skills span{padding:10px 20px;border-radius:30px;background:var(--card);border:1px solid #8883;transition:.25s;cursor:default}
+.skills span:hover{background:var(--a);color:#fff;transform:scale(1.1) rotate(-3deg)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+footer{text-align:center;padding:30px;color:var(--muted)}
+@media(max-width:750px){.hero{flex-direction:column-reverse;justify-content:center;text-align:center}nav ul{gap:12px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <strong class="grad">Sarumathi R</strong>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button id="theme" aria-label="Toggle theme">🌓</button></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <p class="muted">Hello, I'm</p>
+    <h1 class="grad">Sarumathi R</h1>
+    <p class="role"><span id="typed"></span>|</p>
+    <p class="muted">I enjoy exploring new technologies and creating innovative solutions. My next goal is to learn advanced skills and grow in the IT field.</p>
+    <a class="btn fill" href="resume.pdf" download>Download Resume</a>
+    <a class="btn" href="#contact">Contact Me</a>
+  </div>
+   <!-- <div class="photo">
+    <div>Your Photo -->
+      <!-- Put photo.jpg in the same folder as this file --> 
+      <!-- <img src="photo.jpg" alt="Photo of Your Name" onerror="this.remove()"> -->
+    </div>
+  </div> 
+</section>
+
+<section id="about" class="reveal">
+  <h2>About <span class="grad">Me</span></h2>
+  <div class="card">I am a motivated and enthusiastic Computer Science postgraduate with a strong interest in software development and emerging technologies. I have basic knowledge of Python, HTML, CSS, and database management. I possess good communication, teamwork, time management, and problem-solving skills. I am a quick learner, adaptable to new environments, and always willing to improve my knowledge. My goal is to gain practical experience, contribute to innovative projects, and build a successful career in the IT industry.</div>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>My <span class="grad">Skills</span></h2>
+  <!-- Keep only the skills you really have -->
+  <div class="skills">
+    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Java</span><span>PHP</span><span>IoT</span><span>MySQL</span>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>My <span class="grad">Projects</span></h2>
+  <div class="grid">
+    <div class="card tilt"><h3>Online Food Ordering System</h3><p class="muted">**Online Food Ordering System – Academic Project**
+
+Developed an Online Food Ordering System as my undergraduate final-year project using PHP. The system allows customers to view food menus, select items, place orders, and manage their orders online. It helps simplify the food ordering process, saves time, and provides a user-friendly experience. This project improved my knowledge of PHP, web development, database management, and application development.</p><a class="btn" href="#">View</a></div>
+    <div class="card tilt"><h3>Financial analysis and expert system using power BI</h3><p class="muted">What it does and the tools used.</p><a class="btn" href="#">View</a></div>
+    <!-- <div class="card tilt"><h3>Project Three</h3><p class="muted">What it does and the tools used.</p><a class="btn" href="#">View</a></div> -->
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Get in <span class="grad">Touch</span></h2>
+  <div class="card">
+    <p>Open to internships, jobs and collaborations.</p>
+    <a class="btn fill" href="mailto:you@example.com">Email Me</a>
+    <a class="btn" href="https://github.com/">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/">LinkedIn</a>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3917.1633168140465!2d79.30852137504415!3d10.951033089208634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTDCsDU3JzAzLjciTiA3OcKwMTgnNDAuMCJF!5e0!3m2!1sen!2sin!4v1797568932633!5m2!1sen!2sin" width="500" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  
+</section>
+
+<footer>© <span id="year"></span> Sarumathi R</footer>
+
+<script>
+// Typing effect: edit these roles
+const roles = ["Web Developer", "Java Programmer", "IoT Enthusiast"];
+let r = 0, c = 0, deleting = false;
+function type() {
+  const word = roles[r];
+  c += deleting ? -1 : 1;
+  document.getElementById("typed").textContent = word.slice(0, c);
+  let delay = deleting ? 50 : 100;
+  if (!deleting && c === word.length) { deleting = true; delay = 1400; }
+  else if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; delay = 300; }
+  setTimeout(type, delay);
+}
+type();
+
+// Reveal sections on scroll
+const observer = new IntersectionObserver(entries =>
+  entries.forEach(e => e.isIntersecting && e.target.classList.add("show")), { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// 3D tilt on project cards
+document.querySelectorAll(".tilt").forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const b = card.getBoundingClientRect();
+    const x = (e.clientX - b.left) / b.width - 0.5;
+    const y = (e.clientY - b.top) / b.height - 0.5;
+    card.style.transform = `perspective(700px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+  });
+  card.addEventListener("mouseleave", () => card.style.transform = "");
+});
+
+document.getElementById("theme").onclick = () => document.documentElement.classList.toggle("light");
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
